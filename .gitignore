@@ -6,3 +6,7 @@ variant_summary_*.txt.gz
 
 # macOS
 .DS_Store
+
+# FASTA outputs of instance_order.ipynb; same sequences as MAVEable_sequences.csv, regenerate with the notebook
+MAVEable_ORFs.fasta
+MAVEable_missense_variants.fasta
