@@ -1,0 +1,12 @@
+# Large ClinVar source file — download from NCBI FTP (see README)
+variant_summary_*.txt.gz
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# FASTA outputs of instance_order.ipynb; same sequences as MAVEable_sequences.csv, regenerate with the notebook
+MAVEable_ORFs.fasta
+MAVEable_missense_variants.fasta

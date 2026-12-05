@@ -8,9 +8,11 @@ This repository filters ClinVar variant data by gene attributes to identify gene
 
 ## Key Files
 
-- `ClinVar_wrangle_uniprot_gencc_merge.ipynb` — main analysis notebook; do not restructure without understanding the full pipeline
-- `MAVEable_final_is_feasible.csv` — final output with feasibility flags; treat as a derived artifact
-- `unique_gencc.csv` — GenCC gene-disease associations (moderate confidence and above)
+- `ClinVar_wrangle_uniprot_gencc_merge.ipynb` — main analysis notebook; a single pass from the newest `variant_summary_*.txt.gz` and `gencc-submissions_*.csv` (auto-selected by filename date) to one output; do not restructure without understanding the full pipeline
+- `MAVEable.csv` — the single final gene-level output (annotations + `location_feasible` flag); treat as a derived artifact. It replaced the old `MAVEable_final.csv` / `MAVEable_final_is_feasible.csv` chain. Note macOS is case-insensitive, so `maveable.csv` and `MAVEable.csv` are the same file
+- `gencc-submissions_YYYYMMDD.csv` — raw GenCC export; the main notebook filters it to Definitive/Strong/Moderate genes in memory
+- `unique_gencc-submissions_YYYYMMDD.csv` — dated GenCC Moderate+ gene lists written by `20261123_gencc_seven_genes_CZI.ipynb`; the previous release's list is kept as the comparison baseline (the main notebook does not read these)
+- `20261123_gencc_seven_genes_CZI.ipynb` — GenCC gene list, seven-gene no-filter pull and CZI broad-scan list in one notebook; run after the main notebook
 - `uniprot_len_loc_2.csv` — UniProt protein length and localization data
 - `subcellular_location.tsv` — subcellular localization reference
 - `hap1_essential.csv.xlsx` — HAP1 cell essentiality data
@@ -47,7 +49,7 @@ The large ClinVar source file (`variant_summary_*.txt.gz`) is **not committed** 
 
 ## Output Expectations
 
-- Final outputs are CSV files prefixed with `MAVEable_`
+- Final outputs are CSV files named `MAVEable.csv` (main pipeline) or prefixed with `MAVEable_` (downstream notebooks)
 - Plots use `matplotlib`; maintain existing plot style unless a change is requested
 - Do not overwrite existing output CSVs without explicit user confirmation
 
